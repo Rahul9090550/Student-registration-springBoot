@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        input { display: block; margin: 8px 0; padding: 6px; width: 250px; }
+        input[type=submit] { background: #2196F3; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Edit Student</h2>
+
+    <form th:action="@{/update}" th:object="${s}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <label>Name:</label>
+        <input type="text" th:field="*{n}" required />
+
+        <label>Email:</label>
+        <input type="email" th:field="*{e}" required />
+
+        <label>Phone:</label>
+        <input type="text" th:field="*{p}" />
+
+        <label>Course:</label>
+        <input type="text" th:field="*{c}" />
+
+        <input type="submit" value="Update" />
+    </form>
+
+    <br>
+    <a href="/list">Back to List</a>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Student</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        input { display: block; margin: 8px 0; padding: 6px; width: 250px; }
+        input[type=submit] { background: #4CAF50; color: white; border: none; cursor: pointer; }
+        a { margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Student Registration</h2>
+
+    <form th:action="@{/add}" th:object="${s}" method="post">
+        <label>Name:</label>
+        <input type="text" th:field="*{n}" required />
+
+        <label>Email:</label>
+        <input type="email" th:field="*{e}" required />
+
+        <label>Phone:</label>
+        <input type="text" th:field="*{p}" />
+
+        <label>Course:</label>
+        <input type="text" th:field="*{c}" />
+
+        <input type="submit" value="Add Student" />
+    </form>
+
+    <br>
+    <a href="/list">View All Students</a>
+</body>
+</html>
